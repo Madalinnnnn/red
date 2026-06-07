@@ -1,0 +1,273 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Something to Shout About! | Unit 1</title>
+    <meta
+      name="description"
+      content="Interactive site for Unit 1 from the A112 textbook: vocabulary, gerund/infinitive, functional English, and writing."
+    />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;700;800&family=Fraunces:opsz,wght@9..144,400;9..144,600;9..144,700&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="./styles.css" />
+    <script defer src="./script.js"></script>
+  </head>
+  <body>
+    <div class="bg-orb orb-one"></div>
+    <div class="bg-orb orb-two"></div>
+    <div class="bg-grid"></div>
+    <div class="grain"></div>
+
+    <header class="site-header">
+      <div class="brand">
+        <span class="brand-mark">A112</span>
+        <div>
+          <p class="eyebrow">English chapter studio</p>
+          <h1>Something to Shout About!</h1>
+        </div>
+      </div>
+
+      <nav class="site-nav">
+        <a href="#chapter">Chapter</a>
+        <a href="#vocab">Vocabulary</a>
+        <a href="#grammar">Grammar</a>
+        <a href="#writing">Writing</a>
+        <a href="#test">Final test</a>
+      </nav>
+
+      <div class="score-badge">
+        <span>Total score</span>
+        <strong id="overallScore">0 / 24</strong>
+      </div>
+    </header>
+
+    <main class="page-shell">
+      <section class="hero reveal">
+        <div class="hero-copy">
+          <p class="pill">Unit 1 - pages 7-26</p>
+          <h2>One chapter, turned into a complete interactive study site.</h2>
+          <p class="lead">
+            I chose <strong>Something to Shout About!</strong> because it brings
+            together success vocabulary, <em>gerund / infinitive</em> patterns,
+            functional English, and formal versus informal writing.
+          </p>
+
+          <div class="hero-actions">
+            <a class="btn btn-primary" href="#vocab">Start with vocabulary</a>
+            <a class="btn btn-secondary" href="#test">Jump to the final test</a>
+          </div>
+        </div>
+
+        <div class="hero-panel">
+          <div class="hero-panel-top">
+            <span>Chapter map</span>
+            <span>01</span>
+          </div>
+          <ul class="chapter-map">
+            <li><strong>Theme</strong><span>success, celebrations, happiness</span></li>
+            <li><strong>Grammar</strong><span>gerund / infinitive, present review</span></li>
+            <li><strong>Functional English</strong><span>news, suggestions, speculation</span></li>
+            <li><strong>Writing</strong><span>formal vs informal letters</span></li>
+          </ul>
+          <div class="progress-wrap">
+            <div class="progress-head">
+              <span>Chapter progress</span>
+              <strong id="chapterProgress">0%</strong>
+            </div>
+            <div class="progress-track">
+              <div class="progress-bar" id="progressBar"></div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section id="chapter" class="section reveal">
+        <div class="section-heading">
+          <p class="section-kicker">Chosen chapter</p>
+          <h3>Why this chapter works so well</h3>
+          <p>
+            It gives us enough concrete topics to build a lively site instead of
+            a static summary. Vocabulary, grammar, communication, and writing
+            all fit naturally into interactive exercises.
+          </p>
+        </div>
+
+        <div class="focus-grid">
+          <article class="focus-card">
+            <span class="focus-tag">Vocabulary</span>
+            <h4>Success language</h4>
+            <p>Expressions like <em>high achiever</em>, <em>breakthrough</em>, and <em>burning the midnight oil</em>.</p>
+          </article>
+          <article class="focus-card">
+            <span class="focus-tag">Grammar</span>
+            <h4>Verb patterns</h4>
+            <p>You practise when to use a <em>gerund</em> and when to use an <em>infinitive</em>.</p>
+          </article>
+          <article class="focus-card">
+            <span class="focus-tag">Writing</span>
+            <h4>Register</h4>
+            <p>You compare formal and informal language in letters and messages.</p>
+          </article>
+          <article class="focus-card">
+            <span class="focus-tag">Speaking</span>
+            <h4>Functional English</h4>
+            <p>Reactions to news, suggestions, speculation, and useful conversation phrases.</p>
+          </article>
+        </div>
+      </section>
+
+      <section id="vocab" class="section reveal">
+        <div class="section-heading">
+          <p class="section-kicker">Exercise 1</p>
+          <h3>Vocabulary: quick matching</h3>
+          <p>
+            Click a word first, then click its definition. When the pair is
+            correct, it locks in and you earn a point.
+          </p>
+        </div>
+
+        <div class="exercise-card">
+          <div class="exercise-head">
+            <div>
+              <h4>Match the word to the meaning</h4>
+              <p id="vocabStatus">0 / 6 matched</p>
+            </div>
+            <button class="btn btn-ghost" id="resetVocab" type="button">Reset</button>
+          </div>
+
+          <div class="match-layout">
+            <div>
+              <p class="column-label">Words</p>
+              <div class="chip-column" id="vocabWords"></div>
+            </div>
+            <div>
+              <p class="column-label">Definitions</p>
+              <div class="chip-column" id="vocabDefs"></div>
+            </div>
+          </div>
+
+          <p class="exercise-feedback" id="vocabFeedback" aria-live="polite"></p>
+        </div>
+      </section>
+
+      <section id="grammar" class="section reveal">
+        <div class="section-heading">
+          <p class="section-kicker">Exercise 2</p>
+          <h3>Grammar: gerund or infinitive?</h3>
+          <p>
+            Choose the correct form for each sentence. At the end you get a
+            short explanation summary.
+          </p>
+        </div>
+
+        <div class="exercise-card">
+          <div class="exercise-head">
+            <div>
+              <h4>Choose the correct option</h4>
+              <p id="grammarStatus">0 / 5 answered</p>
+            </div>
+            <button class="btn btn-ghost" id="resetGrammar" type="button">Reset</button>
+          </div>
+
+          <div class="quiz-stack" id="grammarQuiz"></div>
+        </div>
+      </section>
+
+      <section id="communication" class="section reveal">
+        <div class="section-heading">
+          <p class="section-kicker">Exercise 3</p>
+          <h3>Functional English: which phrase fits?</h3>
+          <p>
+            This section connects the chapter theme with real language use:
+            good news, polite interruptions, suggestions, and speculation.
+          </p>
+        </div>
+
+        <div class="exercise-card">
+          <div class="exercise-head">
+            <div>
+              <h4>Pick the best phrase for each situation</h4>
+              <p id="communicationStatus">0 / 4 answered</p>
+            </div>
+            <button class="btn btn-ghost" id="resetCommunication" type="button">Reset</button>
+          </div>
+
+          <div class="quiz-stack" id="communicationQuiz"></div>
+        </div>
+      </section>
+
+      <section id="writing" class="section reveal">
+        <div class="section-heading">
+          <p class="section-kicker">Exercise 4</p>
+          <h3>Writing: formal or informal?</h3>
+          <p>
+            The chapter gives a clear focus on letters. In this exercise you
+            choose the right register for each phrase.
+          </p>
+        </div>
+
+        <div class="exercise-card">
+          <div class="exercise-head">
+            <div>
+              <h4>Classify the phrase</h4>
+              <p id="writingStatus">0 / 6 classified</p>
+            </div>
+            <button class="btn btn-ghost" id="resetWriting" type="button">Reset</button>
+          </div>
+
+          <div class="writing-grid" id="writingQuiz"></div>
+        </div>
+      </section>
+
+      <section id="test" class="section reveal">
+        <div class="section-heading">
+          <p class="section-kicker">Final test</p>
+          <h3>Mini chapter check</h3>
+          <p>
+            This combines the most important ideas from the site. Once you
+            finish it, you can immediately see how many answers were correct.
+          </p>
+        </div>
+
+        <div class="exercise-card final-card">
+          <div class="exercise-head">
+            <div>
+              <h4>Final quiz</h4>
+              <p id="finalStatus">0 / 3 answered</p>
+            </div>
+            <button class="btn btn-ghost" id="resetFinal" type="button">Reset</button>
+          </div>
+
+          <div class="quiz-stack" id="finalQuiz"></div>
+
+          <div class="final-summary">
+            <div>
+              <span>Total score earned</span>
+              <strong id="finalScore">0 / 24</strong>
+            </div>
+            <p id="finalMessage">
+              Complete the exercises to get your chapter evaluation.
+            </p>
+          </div>
+        </div>
+      </section>
+
+      <section class="section reveal">
+        <div class="closing-card">
+          <p class="section-kicker">Conclusion</p>
+          <h3>A good chapter choice makes the site much more useful.</h3>
+          <p>
+            Because Unit 1 includes vocabulary, grammar, communication, and
+            writing, the site works like a small study lab instead of a static
+            presentation.
+          </p>
+        </div>
+      </section>
+    </main>
+  </body>
+</html>
